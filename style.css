@@ -1,0 +1,2839 @@
+/* =====================================================
+   NOOVA — ORIGINAL LIQUID GLASS DESIGN
+   Complete Responsive Stylesheet
+   Music / Games / Animations / Interactions
+===================================================== */
+
+
+/* =====================================================
+   01. ROOT
+===================================================== */
+
+:root {
+    --bg: #08080d;
+    --bg-soft: #101018;
+    --bg-card: rgba(255, 255, 255, 0.035);
+
+    --text: #f7f4fc;
+    --muted: #9691a3;
+
+    --accent: #c99aff;
+    --accent-light: #e2c7ff;
+    --accent-dark: #9864cf;
+
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-hover: rgba(255, 255, 255, 0.075);
+
+    --border: rgba(255, 255, 255, 0.09);
+    --border-light: rgba(255, 255, 255, 0.15);
+
+    --shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    --radius: 24px;
+    --radius-small: 15px;
+
+    --font-main: "Manrope", sans-serif;
+    --font-mono: "DM Mono", monospace;
+
+    --transition: 0.35s ease;
+}
+
+
+/* =====================================================
+   02. RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: var(--font-main);
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(201, 154, 255, 0.35);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(201, 154, 255, 0.35);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+
+/* =====================================================
+   03. BACKGROUND
+===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -3;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(151, 91, 214, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 45%,
+            rgba(105, 70, 165, 0.10),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(130, 78, 190, 0.09),
+            transparent 45%
+        );
+}
+
+.background-glow {
+    position: fixed;
+
+    width: 600px;
+    height: 600px;
+
+    top: -250px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: rgba(151, 91, 214, 0.12);
+
+    filter: blur(150px);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -2;
+}
+
+
+/* =====================================================
+   04. CURSOR GLOW
+===================================================== */
+
+.cursor-glow {
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: rgba(173, 120, 240, 0.055);
+
+    filter: blur(90px);
+
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+
+    z-index: -1;
+
+    transition:
+        left 0.12s ease,
+        top 0.12s ease;
+}
+
+
+/* =====================================================
+   05. NOISE
+===================================================== */
+
+.noise {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    opacity: 0.025;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+
+/* =====================================================
+   06. CONTAINER
+===================================================== */
+
+.container {
+    width: min(1120px, calc(100% - 80px));
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   07. NAVBAR
+===================================================== */
+
+.navbar {
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 29px;
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    color: var(--text);
+
+    transition: var(--transition);
+}
+
+.logo:hover {
+    color: var(--accent-light);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    color: var(--muted);
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--accent);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px rgba(201, 154, 255, 0.8);
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.75);
+    }
+
+}
+
+
+/* =====================================================
+   08. HERO
+===================================================== */
+
+.hero {
+    min-height: 620px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 80px;
+
+    padding: 100px 0 120px;
+}
+
+.hero-content {
+    max-width: 610px;
+}
+
+.hero-label {
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: var(--accent);
+
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 83px);
+
+    line-height: 1.08;
+
+    letter-spacing: -5px;
+
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--accent);
+
+    background: linear-gradient(
+        110deg,
+        #e6ceff,
+        #bb8aff,
+        #9864cf
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    max-width: 430px;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 2;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+
+    margin-top: 38px;
+
+    padding: 16px 22px;
+
+    border: 1px solid rgba(201, 154, 255, 0.3);
+
+    border-radius: 12px;
+
+    background: rgba(201, 154, 255, 0.08);
+
+    color: var(--accent-light);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-button:hover {
+    background: rgba(201, 154, 255, 0.16);
+
+    border-color: var(--accent);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 35px rgba(160, 100, 220, 0.15);
+}
+
+
+/* =====================================================
+   09. PROFILE ORB
+===================================================== */
+
+.visual {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+.orb {
+    position: relative;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    padding: 10px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(226, 199, 255, 0.7),
+        rgba(145, 91, 200, 0.15),
+        rgba(255, 255, 255, 0.05)
+    );
+
+    box-shadow:
+        0 0 60px rgba(160, 100, 220, 0.18),
+        inset 0 0 25px rgba(255, 255, 255, 0.08);
+
+    animation: float 6s ease-in-out infinite;
+}
+
+.orb::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -12px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(201, 154, 255, 0.18);
+
+    animation: rotate 15s linear infinite;
+}
+
+.orb::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -25px;
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(201, 154, 255, 0.12);
+
+    animation: rotate 25s linear infinite reverse;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 3px solid rgba(255, 255, 255, 0.08);
+}
+
+.visual-label {
+    margin-top: 35px;
+
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+@keyframes rotate {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =====================================================
+   10. SECTION LABELS
+===================================================== */
+
+section {
+    position: relative;
+}
+
+.section-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 55px;
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    color: var(--muted);
+}
+
+.section-label span:first-child {
+    color: var(--accent);
+}
+
+
+/* =====================================================
+   11. ABOUT
+===================================================== */
+
+.about {
+    padding: 80px 0 110px;
+
+    border-top: 1px solid var(--border);
+}
+
+.about-content {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 100px;
+
+    align-items: start;
+}
+
+.about h2 {
+    font-size: clamp(38px, 5vw, 55px);
+
+    line-height: 1.2;
+
+    letter-spacing: -3px;
+}
+
+.about h2 span {
+    color: var(--accent);
+}
+
+.about p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 2.2;
+
+    padding-top: 5px;
+}
+
+
+/* =====================================================
+   12. FAVORITES
+===================================================== */
+
+.interests {
+    padding: 60px 0 120px;
+}
+
+.interests-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.favorite-card {
+    position: relative;
+
+    min-height: 180px;
+
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition: var(--transition);
+}
+
+.favorite-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    right: -80px;
+    bottom: -110px;
+
+    background: rgba(174, 117, 240, 0.12);
+
+    filter: blur(60px);
+
+    border-radius: 50%;
+
+    transition: var(--transition);
+}
+
+.favorite-card:hover {
+    background: var(--glass-hover);
+
+    border-color: rgba(201, 154, 255, 0.35);
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--shadow);
+}
+
+.favorite-card:hover::before {
+    transform: scale(1.5);
+}
+
+.favorite-number {
+    font-family: var(--font-mono);
+
+    font-size: 11px;
+
+    color: var(--accent);
+}
+
+.favorite-title {
+    font-size: 26px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.favorite-icon {
+    position: absolute;
+
+    right: 28px;
+    bottom: 25px;
+
+    color: var(--accent);
+
+    font-size: 25px;
+}
+
+.favorite-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.music-icon {
+    display: flex;
+    align-items: center;
+}
+
+
+/* =====================================================
+   13. COLLECTION SECTIONS
+===================================================== */
+
+.collection-section {
+    padding: 80px 0 110px;
+
+    border-top: 1px solid var(--border);
+}
+
+.collection-section > h2 {
+    font-size: clamp(38px, 5vw, 55px);
+
+    letter-spacing: -3px;
+
+    margin-bottom: 50px;
+}
+
+.collection-section > h2 span {
+    color: var(--accent);
+}
+
+
+/* =====================================================
+   14. COLLECTION GRID
+===================================================== */
+
+.collection-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* =====================================================
+   15. COLLECTION CARDS
+===================================================== */
+
+.collection-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.collection-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(201, 154, 255, 0.35);
+
+    background: rgba(255, 255, 255, 0.065);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(160, 100, 220, 0.07);
+}
+
+.collection-info {
+    padding: 19px;
+}
+
+.collection-tag {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-family: var(--font-mono);
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
+
+    color: var(--accent);
+}
+
+.collection-info h3 {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.collection-info p {
+    margin-top: 7px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   16. MUSIC COLLECTION
+===================================================== */
+
+.music-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.music-card {
+    min-width: 0;
+}
+
+.music-cover {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(201, 154, 255, 0.2),
+            rgba(20, 15, 30, 0.9)
+        );
+}
+
+.music-cover img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.music-card:hover .music-cover img {
+    transform: scale(1.08);
+}
+
+.music-cover-fallback {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--accent);
+
+    font-size: 65px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201, 154, 255, 0.15),
+            transparent 70%
+        );
+}
+
+.music-number {
+    position: absolute;
+
+    top: 13px;
+    left: 13px;
+
+    padding: 7px 10px;
+
+    background: rgba(8, 8, 13, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 8px;
+
+    color: white;
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    backdrop-filter: blur(12px);
+}
+
+.music-play {
+    position: absolute;
+
+    right: 15px;
+    bottom: 15px;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    color: #171020;
+
+    font-size: 14px;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition: var(--transition);
+}
+
+.music-card:hover .music-play {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.music-open {
+    display: inline-block;
+
+    margin-top: 18px;
+
+    color: var(--accent-light);
+
+    font-family: var(--font-mono);
+
+    font-size: 9px;
+
+    letter-spacing: 0.7px;
+
+    transition: var(--transition);
+}
+
+.music-open:hover {
+    color: white;
+
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   17. GAMES COLLECTION
+===================================================== */
+
+#games .collection-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.game-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition: var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(201, 154, 255, 0.4);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(160, 100, 220, 0.08);
+}
+
+.game-cover {
+    position: relative;
+
+    aspect-ratio: 3 / 4;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #21182d,
+            #0b0a11
+        );
+}
+
+.game-cover img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+}
+
+.game-card:hover .game-cover img {
+    transform: scale(1.07);
+}
+
+.game-cover.cover-missing {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(201, 154, 255, 0.16),
+            transparent 70%
+        ),
+        #12101a;
+}
+
+.game-cover.cover-missing::after {
+    content: "NO COVER";
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--accent);
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.game-number {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: 2;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    background: rgba(8, 8, 13, 0.75);
+
+    color: white;
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    backdrop-filter: blur(10px);
+}
+
+.game-info {
+    padding: 16px;
+}
+
+.game-tag {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--accent);
+
+    font-family: var(--font-mono);
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.game-info h3 {
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   18. SOCIALS
+===================================================== */
+
+.socials {
+    padding: 80px 0 120px;
+
+    border-top: 1px solid var(--border);
+}
+
+.social-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.social-card {
+    position: relative;
+
+    min-height: 165px;
+
+    padding: 25px;
+
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition: var(--transition);
+}
+
+.social-card:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(201, 154, 255, 0.4);
+
+    background: var(--glass-hover);
+}
+
+.social-card p {
+    color: var(--accent);
+
+    font-family: var(--font-mono);
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.social-card h3 {
+    margin-top: 35px;
+
+    font-size: 22px;
+}
+
+.social-card .arrow {
+    position: absolute;
+
+    top: 22px;
+    right: 23px;
+
+    color: var(--accent);
+
+    font-size: 22px;
+
+    transition: var(--transition);
+}
+
+.social-card:hover .arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+
+footer {
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: var(--accent);
+
+    transition: var(--transition);
+}
+
+footer a:hover {
+    color: white;
+}
+
+
+/* =====================================================
+   20. SCROLL PROGRESS
+===================================================== */
+
+.scroll-progress {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 0%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #9864cf,
+        #e2c7ff
+    );
+
+    box-shadow:
+        0 0 12px rgba(201, 154, 255, 0.8);
+
+    z-index: 1000;
+}
+
+
+/* =====================================================
+   21. SECTION REVEAL
+===================================================== */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.hero-content,
+.visual {
+    animation: heroEnter 1s ease both;
+}
+
+.visual {
+    animation-delay: 0.2s;
+}
+
+@keyframes heroEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   22. FOCUS
+===================================================== */
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+
+    outline-offset: 5px;
+
+    border-radius: 5px;
+}
+
+
+/* =====================================================
+   23. TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .container {
+        width: min(100% - 55px, 850px);
+    }
+
+    .hero {
+        gap: 40px;
+    }
+
+    .orb {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .collection-grid,
+    .music-grid,
+    #games .collection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .about-content {
+        gap: 55px;
+    }
+
+}
+
+
+/* =====================================================
+   24. SMALL TABLETS
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .hero {
+        min-height: auto;
+
+        padding: 90px 0 110px;
+
+        flex-direction: column-reverse;
+
+        text-align: center;
+
+        gap: 60px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 9vw, 68px);
+
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        max-width: 450px;
+    }
+
+    .orb {
+        width: 220px;
+        height: 220px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .about h2 {
+        font-size: 45px;
+    }
+
+    .section-label {
+        font-size: 9px;
+
+        gap: 15px;
+    }
+
+    .collection-grid,
+    .music-grid,
+    #games .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================================
+   25. MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .navbar {
+        height: 80px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .availability {
+        font-size: 8px;
+
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        padding: 75px 0 90px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+
+        letter-spacing: -3px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .orb {
+        width: 190px;
+        height: 190px;
+    }
+
+    .visual-label {
+        margin-top: 25px;
+    }
+
+    .about,
+    .interests,
+    .collection-section,
+    .socials {
+        padding-top: 65px;
+        padding-bottom: 80px;
+    }
+
+    .section-label {
+        margin-bottom: 35px;
+
+        font-size: 8px;
+
+        letter-spacing: 0.7px;
+    }
+
+    .about h2,
+    .collection-section > h2 {
+        font-size: 38px;
+
+        letter-spacing: -2px;
+    }
+
+    .about p {
+        font-size: 13px;
+    }
+
+    .favorite-card {
+        min-height: 145px;
+
+        padding: 20px;
+
+        border-radius: 17px;
+    }
+
+    .favorite-title {
+        font-size: 19px;
+    }
+
+    .favorite-icon {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .interests-grid {
+        gap: 12px;
+    }
+
+    .collection-grid,
+    .music-grid,
+    #games .collection-grid {
+        gap: 12px;
+    }
+
+    .collection-info {
+        padding: 13px;
+    }
+
+    .collection-info h3 {
+        font-size: 12px;
+    }
+
+    .collection-info p {
+        font-size: 10px;
+    }
+
+    .collection-tag,
+    .game-tag {
+        font-size: 8px;
+    }
+
+    .game-info {
+        padding: 12px;
+    }
+
+    .game-info h3 {
+        font-size: 11px;
+    }
+
+    .music-open {
+        font-size: 8px;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-card {
+        min-height: 135px;
+    }
+
+    footer {
+        min-height: 100px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 25px 0;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* =====================================================
+   26. SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .container {
+        width: calc(100% - 25px);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .orb {
+        width: 165px;
+        height: 165px;
+    }
+
+    .favorite-title {
+        font-size: 16px;
+    }
+
+    .collection-grid,
+    .music-grid,
+    #games .collection-grid {
+        gap: 9px;
+    }
+
+    .collection-info {
+        padding: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   27. TOUCH DEVICES
+===================================================== */
+
+@media (hover: none) {
+
+    .music-play {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+
+}
+
+
+/* =====================================================
+   28. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+
+        transform: none;
+    }
+
+}
+/* =====================================================
+   NOOVA — PREMIUM EDITORIAL REDESIGN
+   Navigation / Sections / Layout / Spacing
+===================================================== */
+
+
+/* =====================================================
+   01. GLOBAL SPACING
+===================================================== */
+
+.container {
+    width: min(1180px, calc(100% - 100px));
+}
+
+section {
+    scroll-margin-top: 40px;
+}
+
+
+/* =====================================================
+   02. NAVIGATION
+===================================================== */
+
+.navbar {
+    height: 115px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 32px;
+    letter-spacing: -2.5px;
+
+    transition: 0.4s ease;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    text-shadow: 0 0 25px rgba(201,154,255,0.35);
+}
+
+.availability {
+    padding: 12px 18px;
+
+    border: 1px solid rgba(201,154,255,0.13);
+    border-radius: 50px;
+
+    background: rgba(201,154,255,0.035);
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.35s ease;
+}
+
+.availability:hover {
+    border-color: rgba(201,154,255,0.35);
+    background: rgba(201,154,255,0.08);
+}
+
+
+/* =====================================================
+   03. SECTION HEADERS
+===================================================== */
+
+.section-label {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+
+    align-items: center;
+    gap: 25px;
+
+    padding: 0 0 22px;
+    margin-bottom: 75px;
+
+    border-bottom: none;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.section-label::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(201,154,255,0.55),
+        rgba(255,255,255,0.08) 45%,
+        transparent
+    );
+}
+
+.section-label span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--accent);
+
+    font-weight: 500;
+}
+
+.section-label span:first-child::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow: 0 0 12px rgba(201,154,255,0.6);
+}
+
+.section-label span:last-child {
+    justify-self: end;
+
+    color: rgba(255,255,255,0.38);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   04. ABOUT SECTION
+===================================================== */
+
+.about {
+    padding: 115px 0 140px;
+
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.about .section-label {
+    margin-bottom: 85px;
+}
+
+.about-content {
+    display: grid;
+
+    grid-template-columns: 1.05fr 0.95fr;
+
+    gap: 110px;
+
+    align-items: center;
+}
+
+.about h2 {
+    position: relative;
+
+    font-size: clamp(45px, 5.5vw, 68px);
+
+    line-height: 1.13;
+
+    letter-spacing: -4px;
+
+    max-width: 550px;
+}
+
+.about h2 span {
+    background: linear-gradient(
+        110deg,
+        #e5ceff,
+        #bd8df5,
+        #9864cf
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about p {
+    position: relative;
+
+    padding: 35px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.012)
+        );
+
+    backdrop-filter: blur(20px);
+
+    color: rgba(230,224,240,0.7);
+
+    font-size: 14px;
+    line-height: 2.3;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+
+    transition: 0.4s ease;
+}
+
+.about p:hover {
+    border-color: rgba(201,154,255,0.25);
+
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,0.055);
+}
+
+
+/* =====================================================
+   05. FAVORITES SECTION
+===================================================== */
+
+.interests {
+    padding: 100px 0 145px;
+}
+
+.interests .section-label {
+    margin-bottom: 65px;
+}
+
+.interests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.favorite-card {
+    position: relative;
+
+    min-height: 245px;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.018)
+        );
+
+    border: 1px solid rgba(255,255,255,0.09);
+
+    backdrop-filter: blur(25px);
+
+    transition:
+        transform 0.5s cubic-bezier(.2,.8,.2,1),
+        border-color 0.4s ease,
+        background 0.4s ease;
+}
+
+.favorite-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    right: -110px;
+    bottom: -170px;
+
+    border-radius: 50%;
+
+    background: rgba(173,120,240,0.16);
+
+    filter: blur(75px);
+
+    z-index: -1;
+
+    transition: 0.6s ease;
+}
+
+.favorite-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.06),
+        transparent 45%
+    );
+
+    opacity: 0.5;
+
+    pointer-events: none;
+}
+
+.favorite-card:hover {
+    transform: translateY(-9px);
+
+    border-color: rgba(201,154,255,0.4);
+
+    background: rgba(201,154,255,0.055);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.25),
+        0 0 35px rgba(160,100,220,0.07);
+}
+
+.favorite-card:hover::before {
+    transform: scale(1.4);
+}
+
+.favorite-number {
+    position: relative;
+    z-index: 2;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--accent);
+
+    font-family: var(--font-mono);
+}
+
+.favorite-title {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(25px, 3vw, 35px);
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.favorite-icon {
+    position: absolute;
+
+    right: 35px;
+    bottom: 32px;
+
+    z-index: 2;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background: rgba(201,154,255,0.09);
+
+    border: 1px solid rgba(201,154,255,0.18);
+
+    color: var(--accent-light);
+
+    font-size: 25px;
+
+    transition: 0.4s ease;
+}
+
+.favorite-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.favorite-card:hover .favorite-icon {
+    transform: rotate(-8deg) scale(1.08);
+
+    background: rgba(201,154,255,0.16);
+
+    border-color: rgba(201,154,255,0.4);
+}
+
+
+/* =====================================================
+   06. COLLECTION HEADERS
+===================================================== */
+
+.collection-section {
+    padding: 115px 0 145px;
+
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.collection-section .section-label {
+    margin-bottom: 65px;
+}
+
+.collection-section > h2 {
+    font-size: clamp(45px, 5.5vw, 65px);
+
+    letter-spacing: -4px;
+
+    line-height: 1.15;
+
+    margin-bottom: 65px;
+
+    max-width: 700px;
+}
+
+.collection-section > h2 span {
+    background: linear-gradient(
+        110deg,
+        #e5ceff,
+        #bd8df5,
+        #9864cf
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =====================================================
+   07. COLLECTION GRID
+===================================================== */
+
+.collection-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.collection-card,
+.game-card {
+    border-radius: 20px;
+
+    border-color: rgba(255,255,255,0.075);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.012)
+        );
+}
+
+.collection-card:hover,
+.game-card:hover {
+    transform: translateY(-9px);
+
+    border-color: rgba(201,154,255,0.3);
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.28),
+        0 0 30px rgba(201,154,255,0.05);
+}
+
+.collection-info {
+    padding: 22px;
+}
+
+.collection-info h3 {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.collection-tag {
+    letter-spacing: 1.8px;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================================
+   08. SOCIALS
+===================================================== */
+
+.socials {
+    padding: 115px 0 145px;
+
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.socials .section-label {
+    margin-bottom: 65px;
+}
+
+.social-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.social-card {
+    min-height: 190px;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.05),
+            rgba(255,255,255,0.015)
+        );
+
+    border-color: rgba(255,255,255,0.08);
+
+    transition: 0.4s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(201,154,255,0.35);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.social-card h3 {
+    font-size: 25px;
+
+    letter-spacing: -0.7px;
+}
+
+.social-card .arrow {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(201,154,255,0.2);
+
+    border-radius: 13px;
+
+    background: rgba(201,154,255,0.07);
+}
+
+
+/* =====================================================
+   09. FOOTER
+===================================================== */
+
+footer {
+    min-height: 125px;
+
+    padding: 25px 10px;
+
+    border-top: 1px solid rgba(255,255,255,0.09);
+
+    color: rgba(255,255,255,0.42);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+}
+
+footer p,
+footer a {
+    transition: 0.3s ease;
+}
+
+footer a {
+    padding: 12px 16px;
+
+    border: 1px solid rgba(201,154,255,0.14);
+
+    border-radius: 30px;
+
+    background: rgba(201,154,255,0.04);
+}
+
+footer a:hover {
+    background: rgba(201,154,255,0.12);
+
+    border-color: rgba(201,154,255,0.35);
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   10. TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .container {
+        width: calc(100% - 65px);
+    }
+
+    .about-content {
+        gap: 55px;
+    }
+
+    .collection-grid {
+        gap: 18px;
+    }
+
+    .favorite-card {
+        min-height: 210px;
+    }
+
+}
+
+
+/* =====================================================
+   11. MOBILE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .navbar {
+        height: 90px;
+    }
+
+    .about,
+    .interests,
+    .collection-section,
+    .socials {
+        padding-top: 85px;
+        padding-bottom: 100px;
+    }
+
+    .about .section-label,
+    .interests .section-label,
+    .collection-section .section-label,
+    .socials .section-label {
+        margin-bottom: 50px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about h2 {
+        font-size: clamp(43px, 9vw, 58px);
+    }
+
+    .about p {
+        padding: 27px;
+    }
+
+    .favorite-card {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .favorite-icon {
+        right: 25px;
+        bottom: 25px;
+    }
+
+    .collection-section > h2 {
+        font-size: clamp(40px, 8vw, 55px);
+        margin-bottom: 45px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   12. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .navbar {
+        height: 80px;
+        padding: 0;
+    }
+
+    .availability {
+        padding: 10px 12px;
+        font-size: 8px;
+    }
+
+    .section-label {
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        padding-bottom: 18px;
+    }
+
+    .section-label span:last-child {
+        justify-self: start;
+        text-align: left;
+    }
+
+    .about,
+    .interests,
+    .collection-section,
+    .socials {
+        padding-top: 70px;
+        padding-bottom: 85px;
+    }
+
+    .about h2 {
+        font-size: 43px;
+        letter-spacing: -2.5px;
+    }
+
+    .about p {
+        font-size: 13px;
+        line-height: 2.1;
+    }
+
+    .interests-grid {
+        gap: 12px;
+    }
+
+    .favorite-card {
+        min-height: 165px;
+        padding: 19px;
+
+        border-radius: 18px;
+    }
+
+    .favorite-title {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    .favorite-icon {
+        width: 38px;
+        height: 38px;
+
+        right: 17px;
+        bottom: 17px;
+
+        border-radius: 12px;
+    }
+
+    .favorite-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .collection-section > h2 {
+        font-size: 39px;
+        letter-spacing: -2.5px;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .social-card {
+        min-height: 145px;
+    }
+
+}
+
+
+/* =====================================================
+   13. MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .favorite-card,
+    .social-card,
+    .collection-card,
+    .game-card {
+        will-change: transform;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .favorite-card,
+    .social-card,
+    .collection-card,
+    .game-card,
+    .about p {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+/* =====================================================
+   NOOVA — MOBILE MUSIC COLLECTION FIX
+===================================================== */
+
+/* Music section */
+#music {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Music grid */
+#music .music-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+/* Music cards */
+#music .music-card {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Album covers */
+#music .music-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+#music .music-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Music information */
+#music .collection-info {
+    min-width: 0;
+    padding: 20px;
+}
+
+#music .collection-info h3 {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#music .collection-info p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Music button */
+#music .music-open {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 10px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    #music .music-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+    #music .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #music .collection-info {
+        padding: 15px;
+    }
+
+    #music .collection-info h3 {
+        font-size: 13px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 500px) {
+    #music .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    #music .music-card {
+        border-radius: 16px;
+    }
+
+    #music .collection-info {
+        padding: 12px;
+    }
+
+    #music .collection-info h3 {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    #music .collection-info p {
+        font-size: 10px;
+    }
+
+    #music .collection-tag {
+        font-size: 8px;
+        margin-bottom: 9px;
+    }
+
+    #music .music-open {
+        font-size: 8px;
+        margin-top: 12px;
+    }
+
+    #music .music-number {
+        top: 8px;
+        left: 8px;
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    #music .music-play {
+        width: 35px;
+        height: 35px;
+        right: 9px;
+        bottom: 9px;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    #music .music-grid {
+        gap: 8px;
+    }
+
+    #music .collection-info {
+        padding: 9px;
+    }
+
+    #music .collection-info h3 {
+        font-size: 10px;
+    }
+}
+
+/* Fix Spotify cover layers */
+#music .music-cover img {
+    z-index: 1;
+}
+
+#music .music-cover-fallback {
+    z-index: 0;
+    transition: opacity 0.3s ease;
+}
+
+#music .music-cover.has-cover .music-cover-fallback {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#music .music-number {
+    z-index: 3;
+}
+
+#music .music-play {
+    z-index: 4;
+}
+/* =====================================================
+   NOOVA — INTERACTIVE 3D PROFILE ORB
+   Mouse Movement + Premium Hover
+===================================================== */
+
+.visual {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+.orb {
+    position: relative;
+    transform-style: preserve-3d;
+
+    transform:
+        rotateX(var(--rotate-x, 0deg))
+        rotateY(var(--rotate-y, 0deg));
+
+    transition:
+        transform 0.25s ease,
+        filter 0.4s ease,
+        scale 0.4s ease;
+
+    will-change: transform;
+
+    cursor: pointer;
+    isolation: isolate;
+}
+
+/* IMAGE */
+
+.orb img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: inherit;
+
+    display: block;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+
+    backface-visibility: hidden;
+}
+
+/* HOVER */
+
+.orb:hover {
+    scale: 1.045;
+
+    filter:
+        drop-shadow(0 20px 45px rgba(201, 154, 255, 0.25))
+        brightness(1.08);
+}
+
+.orb:hover img {
+    filter: saturate(1.12) contrast(1.04);
+}
+
+/* GLASS BORDER */
+
+.orb::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.18),
+            transparent 35%,
+            transparent 65%,
+            rgba(201,154,255,0.12)
+        );
+
+    pointer-events: none;
+
+    z-index: 3;
+
+    transition:
+        opacity 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.orb:hover::before {
+    border-color: rgba(201, 154, 255, 0.7);
+}
+
+/* MOUSE LIGHT REFLECTION */
+
+.orb .orb-light {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    z-index: 4;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,0.28),
+            rgba(201,154,255,0.10) 25%,
+            transparent 65%
+        );
+
+    mix-blend-mode: screen;
+
+    transition: opacity 0.35s ease;
+}
+
+.orb:hover .orb-light {
+    opacity: 1;
+}
+
+/* PREMIUM SHADOW */
+
+.orb {
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(201, 154, 255, 0.08);
+}
+
+.orb:hover {
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.35),
+        0 0 40px rgba(201, 154, 255, 0.2);
+}
+
+/* SMOOTH RETURN */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .orb:not(:hover) {
+        transition:
+            transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+            filter 0.5s ease,
+            scale 0.5s ease;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .orb {
+        transform: none !important;
+        transition:
+            filter 0.3s ease,
+            scale 0.3s ease;
+    }
+
+    .orb:hover {
+        scale: 1.015;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .orb,
+    .orb img,
+    .orb::before,
+    .orb .orb-light {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
