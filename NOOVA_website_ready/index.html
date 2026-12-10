@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#08080d">
+  <meta name="color-scheme" content="dark">
+
+  <title>NOOVA — A Little About Me</title>
+
+  <meta name="description"
+    content="A little corner of the internet by NOOVA. Discover my interests, music, games and more.">
+
+  <meta property="og:title" content="NOOVA — A Little About Me">
+  <meta property="og:description" content="A little corner of the internet by NOOVA.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+  <div class="background-glow" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" aria-label="Main navigation">
+
+      <a href="#top" class="logo">
+        noova<span>.</span>
+      </a>
+
+      <div class="availability">
+        <span class="dot"></span>
+        PERSONAL WEBSITE
+      </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <p class="hero-label">HEY, I'M NOOVA</p>
+
+        <h1>
+          Just doing<br>
+          <span>my own thing.</span>
+        </h1>
+
+        <p class="hero-description">
+          No big introduction. Just a little corner of the internet
+          where you can get to know me.
+        </p>
+
+        <a href="#about" class="hero-button">
+          A bit about me
+          <span>↗</span>
+        </a>
+
+      </div>
+
+      <div class="visual">
+
+        <div class="orb" aria-label="NOOVA profile">
+
+          <img
+            src="images/profile.png.jpg"
+            alt="NOOVA Profile"
+            class="profile-image">
+
+        </div>
+
+        <p class="visual-label">— NOOVA</p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+      <div class="section-label">
+        <span>01 / ABOUT</span>
+        <span>THE PERSON BEHIND THE PAGE</span>
+      </div>
+
+      <div class="about-content">
+
+        <h2>
+          A little about<br>
+          <span>who I am.</span>
+        </h2>
+
+        <p>
+          My name is MOUADH and I'm into technology, design and figuring out how things work.
+          I spend a lot of time learning, trying new things and working
+          on ideas that catch my attention. Still figuring things out,
+          one step at a time. Just doing what I enjoy.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FAVORITES -->
+    <section class="interests">
+
+      <div class="section-label">
+        <span>02 / MY FAVORITES</span>
+        <span>EXPLORE MY WORLD</span>
+      </div>
+
+      <div class="interest-list interests-grid">
+
+        <a href="#music" class="favorite-card interest-card">
+
+          <span class="favorite-number">01</span>
+          <span class="favorite-title">MUSIC</span>
+
+          <span class="favorite-icon music-icon">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+
+            </svg>
+
+          </span>
+
+        </a>
+
+        <a href="#games" class="favorite-card interest-card">
+
+          <span class="favorite-number">02</span>
+          <span class="favorite-title">GAMES</span>
+          <span class="favorite-icon">↗</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- MUSIC -->
+    <section class="collection-section noova-music" id="music">
+
+      <div class="section-label">
+        <span>03 / MUSIC</span>
+        <span>MY MUSIC COLLECTION</span>
+      </div>
+
+      <h2>Sounds I <span>love.</span></h2>
+
+      <div class="collection-grid music-grid" id="musicGrid"></div>
+
+    </section>
+
+
+    <!-- GAMES -->
+    <section class="collection-section" id="games">
+
+      <div class="section-label">
+        <span>04 / GAMES</span>
+        <span>MY GAME COLLECTION</span>
+      </div>
+
+      <h2>Worlds I <span>explore.</span></h2>
+
+      <div class="collection-grid" id="gamesGrid"></div>
+
+    </section>
+
+
+    <!-- SOCIALS -->
+    <section class="socials">
+
+      <div class="section-label">
+        <span>05 / SOCIALS</span>
+        <span>AROUND THE INTERNET</span>
+      </div>
+
+      <div class="social-grid">
+
+        <a
+          href="https://instagram.com/nvirez"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card">
+
+          <p>01 — SAY HELLO</p>
+          <h3>Instagram</h3>
+          <span class="arrow">↗</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+      <p>© 2026 NOOVA</p>
+      <p>MADE BY MOUADH.</p>
+
+      <a href="#top">BACK TO TOP ↑</a>
+
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
